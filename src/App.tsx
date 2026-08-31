@@ -15,9 +15,6 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { cn } from '@/lib/utils';
 import {
   ShieldAlert,
-  Monitor,
-  Apple,
-  Terminal,
   Server,
   Settings2,
   FolderKey,
@@ -32,9 +29,9 @@ import {
 } from 'lucide-react';
 
 const OS_OPTIONS = [
-  { value: 'Windows', label: 'Windows', icon: Monitor },
-  { value: 'macOS', label: 'macOS', icon: Apple },
-  { value: 'Linux', label: 'Linux', icon: Terminal },
+  { value: 'Windows', label: 'Windows' },
+  { value: 'macOS', label: 'macOS' },
+  { value: 'Linux', label: 'Linux' },
 ] as const;
 
 const INTERACTION_LEVELS = [
@@ -222,13 +219,12 @@ function App() {
                       <label
                         key={opt.value}
                         className={cn(
-                          'relative flex cursor-pointer flex-col items-center gap-1.5 rounded-lg border p-3 text-sm font-medium transition-colors',
+                          'relative flex cursor-pointer items-center justify-center rounded-lg border p-3 text-sm font-medium transition-colors',
                           osType === opt.value
                             ? 'border-primary bg-primary/5 text-foreground'
                             : 'border-border text-muted-foreground hover:bg-muted/50'
                         )}
                       >
-                        <opt.icon className="h-5 w-5" />
                         {opt.label}
                         <RadioGroupItem value={opt.value} className="absolute inset-0 size-full opacity-0" />
                       </label>
